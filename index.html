@@ -113,6 +113,58 @@ textarea.fld{min-height:120px;resize:vertical;line-height:24px}
 .react button.on{border-color:#3b82f6;background:#1c2a55}
 .react b{font-weight:400}
 .react b:empty{display:none}
+
+.nav .av{width:42px;height:42px}
+.nav{padding-right:12px}
+.tabs{margin:0 6px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.nav .tab{padding:0 7px;font-size:18px;flex:none}
+#view-ai{position:fixed;left:0;right:0;margin:0 auto;max-width:420px;top:90px;bottom:0;z-index:70;display:flex;flex-direction:column;padding:0 16px;min-height:0;text-align:left}
+#view-ai.kb{background:#0c1233}
+.ai-top{display:flex;align-items:center;justify-content:space-between;margin:10px 0 2px;flex:none}
+.ai-top h1{font-size:clamp(38px,11vw,46px);margin:0}
+.ai-btn{display:flex;align-items:center;gap:6px;height:37px;padding:0 14px;background:var(--pill);border:1px solid var(--pill-line);border-radius:999px;color:#fff;font:inherit;font-size:18px;cursor:pointer}
+.ai-hint{color:var(--muted);font-size:16px;margin:0 0 8px;flex:none}
+.msgs{display:flex;flex-direction:column;gap:10px}
+#rai-msgs{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:4px 0 12px}
+.b{max-width:86%;padding:10px 14px;border-radius:18px;font-size:21px;line-height:23px;white-space:pre-wrap;overflow-wrap:anywhere}
+.b.u{align-self:flex-end;background:var(--blue);border-bottom-right-radius:6px}
+.b.a{align-self:flex-start;background:var(--pill);border:1px solid var(--pill-line);border-bottom-left-radius:6px}
+.dots span{display:inline-block;width:7px;height:7px;margin:0 2px;background:#aeb3d6;border-radius:50%;animation:dot 1s infinite}
+.dots span:nth-child(2){animation-delay:.15s}.dots span:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+#ai-bar{flex:none;padding:8px 0 calc(10px + env(safe-area-inset-bottom,0px))}
+#ai-form{display:flex;gap:8px}
+#ai-in{flex:1;min-width:0;height:50px;padding:0 18px;background:var(--pill);border:1px solid var(--pill-line);border-radius:999px;color:#fff;font:inherit;font-size:22px;outline:none}
+#ai-in:focus{border-color:#3b82f6}
+#ai-in::placeholder{color:#8d92b8}
+#ai-send{flex:none;width:50px;height:50px;border:0;border-radius:50%;background:var(--blue);display:flex;align-items:center;justify-content:center;cursor:pointer}
+#rai-ov{position:fixed;inset:0;z-index:90;background:rgba(4,5,12,.6);opacity:0;pointer-events:none;transition:opacity .25s}
+#rai-dr{position:fixed;top:0;right:0;bottom:0;z-index:91;width:min(320px,86vw);padding:calc(env(safe-area-inset-top,0px) + 16px) 16px 16px;background:#0e1020;border-left:1px solid var(--pill-line);transform:translateX(100%);transition:transform .28s ease;display:flex;flex-direction:column;text-align:left}
+.rai-open #rai-ov{opacity:1;pointer-events:auto}
+.rai-open #rai-dr{transform:none}
+.dr-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:26px}
+#rai-list{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.ci{display:flex;align-items:center;gap:8px;padding:10px 14px;margin-bottom:8px;background:var(--pill);border:1px solid var(--pill-line);border-radius:16px;cursor:pointer}
+.ci.on{border-color:#3b82f6}
+.ci div{flex:1;min-width:0;font-size:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ci small{display:block;font-size:15px;color:var(--muted)}
+.ci button{background:none;border:0;color:#9aa0c8;font:inherit;font-size:26px;padding:0 4px;cursor:pointer}
+.dr-f{padding-top:12px;border-top:1px solid var(--pill-line);font-size:16px;color:var(--muted)}
+.dr-f .ai-btn{margin-top:8px}
+html.ai-mode,body.ai-mode{overflow:hidden}
+body.ai-mode footer{display:none}
+#burst{z-index:200}
+.acts{flex-wrap:wrap}
+.modal.sm{max-height:calc(100vh - 32px);overflow-y:auto;-webkit-overflow-scrolling:touch}
+.mini{height:32px;padding:0 12px;background:var(--pill);border:1px solid var(--pill-line);border-radius:999px;color:#fff;font:inherit;font-size:17px;cursor:pointer}
+.pc{padding:14px;margin-bottom:10px;background:var(--pill);border:1px solid var(--pill-line);border-radius:16px;text-align:left}
+.pc small{font-size:15px;color:var(--muted)}
+.pc p{margin:4px 0 0;font-size:21px;line-height:23px;white-space:pre-wrap;overflow-wrap:anywhere}
+.cl{display:flex;align-items:center;gap:6px;padding:8px 0;border-bottom:1px solid #1f2230;text-align:left}
+.cl div{flex:1;min-width:0;font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gh summary{cursor:pointer;color:var(--muted);font-size:18px;margin-top:14px;text-align:left}
+.gh .fld{margin-top:8px}
 </style>
 </head>
 <body>
@@ -128,7 +180,7 @@ textarea.fld{min-height:120px;resize:vertical;line-height:24px}
 <main class="wrap">
   <div class="nav">
     <img class="av" src="data:image/jpeg;base64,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" alt="Robby Gtag">
-    <nav class="tabs"><a class="tab" data-tab="dash" href="#dashboard">Dashboard</a><a class="tab" data-tab="about" href="#about">About me</a></nav>
+    <nav class="tabs"><a class="tab" data-tab="dash" href="#dashboard">Dashboard</a><a class="tab" data-tab="about" href="#about">About me</a><a class="tab" data-tab="ai" href="#ai">Robby AI</a></nav>
     <a class="dc" href="https://discord.gg/zj3q5E387" target="_blank" rel="noopener" aria-label="Discord"><span class="ic ic-dc"></span></a>
   </div>
 
@@ -147,8 +199,8 @@ textarea.fld{min-height:120px;resize:vertical;line-height:24px}
   <div class="msg" id="cp" hidden>
     <div class="msg-t">Community post</div>
     <p id="cpBody"></p>
-    <div class="react" id="cpReact"><button type="button" data-v="up" aria-label="Thumbs up"><span>👍</span><b></b></button><button type="button" data-v="down" aria-label="Thumbs down"><span>👎</span><b></b></button></div>
-    <div class="hint" id="cpErr" hidden></div>
+    <div id="cpReact"></div>
+    <button class="mini" id="cpAll" type="button" hidden style="margin-top:12px">All community posts</button>
   </div>
   <div class="spacer"></div>
   </section>
@@ -165,13 +217,34 @@ textarea.fld{min-height:120px;resize:vertical;line-height:24px}
     </dl>
   </section>
 
+  <section id="view-ai" hidden>
+    <div class="ai-top"><h1>Robby AI</h1><button class="ai-btn" id="rai-chats" type="button">Chats</button></div>
+    <p class="ai-hint">Swipe left for saved chats · AI can make mistakes</p>
+    <div class="msgs" id="rai-msgs" aria-live="polite"></div>
+    <div id="ai-bar"><form id="ai-form" autocomplete="off"><input id="ai-in" type="text" placeholder="Ask anything" enterkeyhint="send" autocomplete="off" autocapitalize="sentences" aria-label="Ask anything"><button id="ai-send" type="submit" aria-label="Send"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></form></div>
+    <div id="rai-ov"></div>
+    <aside id="rai-dr" aria-label="Saved chats">
+      <div class="dr-h"><strong>Saved chats</strong><button class="ai-btn" id="rai-x" type="button" aria-label="Close">×</button></div>
+      <button class="ai-btn" id="rai-new" type="button" style="width:100%;justify-content:center;margin-bottom:12px">+ New chat</button>
+      <div id="rai-list"></div>
+      <div class="dr-f"><div id="rai-mem"></div><button class="ai-btn" id="rai-forget" type="button">Clear memory</button></div>
+    </aside>
+  </section>
 </main>
 
 <footer>
   <p class="f1">© 2026 RobbyGtag. All rights reserved.</p>
   <p class="f2">Not affiliated with Another Axiom or <span id="readBtn" role="button" tabindex="0">Gorilla Tag</span>.</p>
-  <p class="f3">Version 1.0</p>
+  <p class="f3">Version 1.2</p>
 </footer>
+
+<div class="overlay" id="allOv" role="dialog" aria-modal="true" aria-label="All community posts">
+  <div class="modal sm">
+    <h2>All community posts</h2>
+    <div id="allList"></div>
+    <div class="acts" style="margin-top:14px"><button class="close" id="allClose" type="button">Close</button></div>
+  </div>
+</div>
 
 <div class="overlay" id="readOverlay" role="dialog" aria-modal="true" aria-labelledby="read-title">
   <div class="modal sm">
@@ -191,9 +264,15 @@ textarea.fld{min-height:120px;resize:vertical;line-height:24px}
       <div id="panePost" hidden>
         <h2>Community post</h2>
         <textarea class="fld" id="cpIn" maxlength="300" placeholder="Write a community post..." aria-label="Community post"></textarea>
-        <div class="acts"><button class="close" id="cpPost">Post</button><button class="close ghost" data-close-read>Close</button></div>
+        <div class="acts"><button class="close" id="cpPost">Post</button><button class="close ghost" id="cpCancel" hidden>Cancel</button><button class="close ghost" data-close-read>Close</button></div>
         <div class="hint" id="cpHint" hidden></div>
-        <div class="acts" style="margin-top:10px"><button class="close ghost" id="cpCopy" hidden>Copy</button></div>
+        <div class="acts" style="margin-top:12px"><button class="close ghost" id="cpToggle" type="button" style="min-width:0">All community posts</button></div>
+        <div id="cpList" hidden></div>
+        <details class="gh"><summary>GitHub connection</summary>
+          <div class="hint" id="ghStat"></div>
+          <input class="fld" id="ghTok" type="password" placeholder="Paste GitHub token" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="GitHub token">
+          <div class="acts" style="margin-top:8px"><button class="close ghost" id="ghSave" type="button">Save</button><button class="close ghost" id="ghOff" type="button" hidden>Disconnect</button></div>
+        </details>
       </div>
     </div>
   </div>
@@ -209,15 +288,18 @@ document.querySelectorAll('.wave').forEach(function(el){
   });
 });
 
-// Tabs: Dashboard / About me (full page views)
+// Tabs: Dashboard / About me / Robby AI (full page views)
 (function(){
-  var V={dash:document.getElementById('view-dash'),about:document.getElementById('view-about')},tabs=document.querySelectorAll('[data-tab]');
-  var T={dash:'Robby Gtag',about:'About me | Robby Gtag'};
+  var V={dash:document.getElementById('view-dash'),about:document.getElementById('view-about'),ai:document.getElementById('view-ai')},tabs=document.querySelectorAll('[data-tab]');
+  var T={dash:'Robby Gtag',about:'About me | Robby Gtag',ai:'Robby AI | Robby Gtag'};
   function route(){
-    var k=location.hash==='#about'?'about':'dash';
+    var h=location.hash.slice(1),k=(h==='about'||h==='ai')?h:'dash';
     Object.keys(V).forEach(function(n){V[n].hidden=n!==k;});
+    V.ai.classList.remove('rai-open');
     tabs.forEach(function(el){if(el.dataset.tab===k)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current');});
     document.title=T[k];window.scrollTo(0,0);
+    document.documentElement.classList.toggle('ai-mode',k==='ai');document.body.classList.toggle('ai-mode',k==='ai');
+    if(k==='ai'&&window.raiEnter)window.raiEnter();
   }
   addEventListener('hashchange',route);route();
 })();
@@ -327,68 +409,271 @@ tick();setInterval(tick,1000);
   show();
 })();
 
-// Community post + reactions (counts are shared by everyone through a free counter service)
+// Community posts + reactions (reaction counts are shared by everyone through a free counter service)
 (function(){
-  var NS='robbygtag-github-io',API='https://abacus.jasoncameron.dev';
+  var NS='robbygtag-github-io',API='https://abacus.jasoncameron.dev',GH='https://api.github.com/repos/RobbyGtag/RobbyGtag.github.io/contents/community.json';
   var $=function(i){return document.getElementById(i)};
-  var card=$('cp'),body=$('cpBody'),btns=card.querySelectorAll('.react button'),err=$('cpErr');
   function ld(k){try{return JSON.parse(localStorage.getItem(k));}catch(e){return null;}}
   function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
-  var remote=null,post=null,shown='';
-  function pick(){var l=ld('rc:post');post=(l&&l.id&&(!remote||l.t>=remote.t))?l:remote;}
+  function norm(d){return d&&d.posts?d.posts:(d&&d.id&&d.text?[d]:[]);}
+  var remote=[],local=norm({posts:ld('rc:local')}),oldp=ld('rc:post');
+  if(oldp&&oldp.id){local.push(oldp);sv('rc:local',local);try{localStorage.removeItem('rc:post');}catch(e){}}
+  var posts=[],editId=null,shown='';
   function key(id,v){return NS+'/post-'+id+'-'+v;}
-  function count(id,v){
-    return fetch(API+'/get/'+key(id,v)).then(function(r){if(r.status===404)return {value:0};if(!r.ok)throw new Error(String(r.status));return r.json();}).then(function(j){return Number(j.value)||0;});
-  }
-  function paint(id,chosen){
+  function ok(r){if(!r.ok)throw new Error(String(r.status));return r;}
+  function count(id,v){return fetch(API+'/get/'+key(id,v)).then(function(r){if(r.status===404)return {value:0};return ok(r).json();}).then(function(j){return Number(j.value)||0;});}
+  function paint(id,chosen,bs){
     return Promise.all([count(id,'up'),count(id,'down')]).then(function(c){
-      btns.forEach(function(b){b.querySelector('b').textContent=c[b.dataset.v==='up'?0:1].toLocaleString();b.classList.toggle('on',b.dataset.v===chosen);});
+      ['up','down'].forEach(function(v,i){bs[v].querySelector('b').textContent=c[i].toLocaleString();bs[v].classList.toggle('on',v===chosen);});
     });
   }
-  function show(){
-    if(!post){card.hidden=true;shown='';return;}
-    body.textContent=post.text;card.hidden=false;
-    if(shown===post.id)return;
-    shown=post.id;err.hidden=true;
-    btns.forEach(function(b){b.querySelector('b').textContent='';b.classList.remove('on');});
-    var v=ld('rc:v:'+post.id);if(v)paint(post.id,v).catch(function(){});
+  function react(p){
+    var box=document.createElement('div'),row=document.createElement('div'),er=document.createElement('div'),bs={};
+    row.className='react';er.className='hint';er.hidden=true;er.textContent='Couldn’t save your reaction. Try again in a moment.';
+    ['up','down'].forEach(function(v){
+      var b=document.createElement('button');b.type='button';b.setAttribute('aria-label',v==='up'?'Thumbs up':'Thumbs down');
+      b.innerHTML='<span>'+(v==='up'?'👍':'👎')+'</span><b></b>';bs[v]=b;row.appendChild(b);
+      b.addEventListener('click',function(){
+        if(ld('rc:v:'+p.id))return;er.hidden=true;
+        fetch(API+'/hit/'+key(p.id,v)).then(ok).then(function(){sv('rc:v:'+p.id,v);return paint(p.id,v,bs).catch(function(){});}).catch(function(){er.hidden=false;});
+      });
+    });
+    box.appendChild(row);box.appendChild(er);
+    var v0=ld('rc:v:'+p.id);if(v0)paint(p.id,v0,bs).catch(function(){});
+    return box;
   }
-  btns.forEach(function(b){b.addEventListener('click',function(){
-    if(!post||ld('rc:v:'+post.id))return;
-    var id=post.id,v=b.dataset.v;err.hidden=true;
-    fetch(API+'/hit/'+key(id,v)).then(function(r){if(!r.ok)throw new Error(String(r.status));return r.json();})
-      .then(function(){sv('rc:v:'+id,v);return paint(id,v).catch(function(){});})
-      .catch(function(){err.textContent='Couldn’t save your reaction. Try again in a moment.';err.hidden=false;});
-  });});
-  pick();show();
-  fetch('community.json?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(j){
-    if(j&&j.id&&j.text)remote={id:String(j.id),t:Number(j.t)||0,text:String(j.text)};
-  }).catch(function(){}).then(function(){pick();show();});
+  var card=$('cp'),body=$('cpBody'),rw=$('cpReact'),allBtn=$('cpAll'),ov=$('allOv');
+  function merge(){var m={};remote.concat(local).forEach(function(p){m[p.id]=p;});posts=Object.keys(m).map(function(k){return m[k];}).sort(function(a,b){return b.t-a.t;});}
+  function renderLatest(){
+    var p=posts[0];
+    if(!p){card.hidden=true;shown='';return;}
+    card.hidden=false;allBtn.hidden=posts.length<2;
+    var k=p.id+'|'+p.text;if(k===shown)return;shown=k;
+    body.textContent=p.text;rw.textContent='';rw.appendChild(react(p));
+  }
+  function renderAll(){
+    var el=$('allList');el.textContent='';
+    posts.forEach(function(p){
+      var c=document.createElement('div');c.className='pc';
+      var s=document.createElement('small');s.textContent=new Date(p.t).toLocaleDateString();
+      var t=document.createElement('p');t.textContent=p.text;
+      c.appendChild(s);c.appendChild(t);c.appendChild(react(p));el.appendChild(c);
+    });
+  }
+  allBtn.addEventListener('click',function(){renderAll();ov.classList.add('open');});
+  $('allClose').addEventListener('click',function(){ov.classList.remove('open');});
+  ov.addEventListener('click',function(e){if(e.target===ov)ov.classList.remove('open');});
 
-  // secret menu: Message / Community post tabs
-  var cpIn=$('cpIn'),hint=$('cpHint'),cpCopy=$('cpCopy'),out='';
+  // --- secret menu: Message / Community post ---
+  var cpIn=$('cpIn'),hint=$('cpHint'),list=$('cpList'),postBtn=$('cpPost'),cancel=$('cpCancel');
+  function say(m){hint.textContent=m;hint.hidden=!m;}
+  function b64(s){var u=new TextEncoder().encode(s),x='';for(var i=0;i<u.length;i++)x+=String.fromCharCode(u[i]);return btoa(x);}
+  function gh(method,tok,arr,sha){
+    var h={'Authorization':'Bearer '+tok,'Accept':'application/vnd.github+json'};
+    if(method==='GET')return fetch(GH+'?ref=main&t='+Date.now(),{headers:h,cache:'no-store'}).then(function(r){if(r.status===404)return null;if(!r.ok)throw new Error('GitHub '+r.status);return r.json();}).then(function(j){
+      if(!j)return null;
+      var txt=new TextDecoder().decode(Uint8Array.from(atob(j.content.replace(/\s/g,'')),function(c){return c.charCodeAt(0);})),d={};
+      try{d=JSON.parse(txt);}catch(e){}
+      return {sha:j.sha,posts:norm(d)};
+    });
+    var b={message:'Update community posts',content:b64(JSON.stringify({posts:arr})),branch:'main'};if(sha)b.sha=sha;
+    h['Content-Type']='application/json';
+    return fetch(GH,{method:'PUT',headers:h,body:JSON.stringify(b)}).then(function(r){if(!r.ok)throw new Error('GitHub '+r.status);return r.json();});
+  }
+  function mutate(fn){
+    var tok=ld('rc:gh');
+    if(!tok){local=fn(local.slice());sv('rc:local',local);refresh();return Promise.resolve('local');}
+    return gh('GET',tok).then(function(f){
+      var a=(f?f.posts:[]).slice();
+      local.forEach(function(p){if(!a.some(function(x){return x.id===p.id;}))a.push(p);});
+      a.sort(function(x,y){return y.t-x.t;});
+      var next=fn(a);
+      return gh('PUT',tok,next,f&&f.sha).then(function(){remote=next;local=[];sv('rc:local',[]);refresh();return 'github';});
+    });
+  }
+  function resetEdit(){editId=null;postBtn.textContent='Post';cancel.hidden=true;cpIn.value='';}
+  function renderAdmin(){
+    list.textContent='';
+    if(!posts.length){var n=document.createElement('div');n.className='hint';n.textContent='No posts yet.';list.appendChild(n);return;}
+    posts.forEach(function(p){
+      var r=document.createElement('div');r.className='cl';
+      var s=document.createElement('div');s.textContent=p.text;
+      var e=document.createElement('button');e.type='button';e.className='mini';e.textContent='Edit';
+      var d=document.createElement('button');d.type='button';d.className='mini';d.textContent='Delete';
+      e.addEventListener('click',function(){editId=p.id;cpIn.value=p.text;postBtn.textContent='Save';cancel.hidden=false;say('Editing. Reactions stay the same.');cpIn.focus();});
+      d.addEventListener('click',function(){
+        if(!confirm('Delete this community post?'))return;
+        say('Deleting...');
+        mutate(function(a){return a.filter(function(x){return x.id!==p.id;});}).then(function(){if(editId===p.id)resetEdit();say('Deleted.');}).catch(function(er){say('Couldn’t delete ('+er.message+').');});
+      });
+      r.appendChild(s);r.appendChild(e);r.appendChild(d);list.appendChild(r);
+    });
+  }
+  function refresh(){merge();renderLatest();renderAdmin();if(ov.classList.contains('open'))renderAll();}
+  postBtn.addEventListener('click',function(){
+    var t=cpIn.value.trim();if(!t){say('Type something first.');return;}
+    var id=editId;postBtn.disabled=true;say('Saving...');
+    mutate(function(a){
+      if(id){a.forEach(function(p){if(p.id===id)p.text=t;});return a;}
+      var n=Date.now();a.unshift({id:n.toString(36),t:n,text:t});return a;
+    }).then(function(w){
+      resetEdit();say(w==='github'?'Saved! Everyone will see it in about a minute.':'Saved on this device only. Connect GitHub below so everyone can see it.');
+    }).catch(function(e){say('Couldn’t save ('+e.message+'). Check your GitHub token and try again.');}).then(function(){postBtn.disabled=false;});
+  });
+  cancel.addEventListener('click',function(){resetEdit();say('');});
+  $('cpToggle').addEventListener('click',function(){list.hidden=!list.hidden;});
   document.querySelectorAll('.seg button').forEach(function(s){s.addEventListener('click',function(){
     document.querySelectorAll('.seg button').forEach(function(x){x.classList.toggle('on',x===s);});
     $('paneMsg').hidden=s.dataset.pane!=='paneMsg';$('panePost').hidden=s.dataset.pane!=='panePost';
   });});
-  $('cpPost').addEventListener('click',function(){
-    var t=cpIn.value.trim();
-    if(!t){
-      try{localStorage.removeItem('rc:post');}catch(e){}
-      pick();show();cpCopy.hidden=true;hint.hidden=false;
-      hint.textContent='Cleared on this device. To remove it for everyone, delete community.json in your GitHub repo.';return;
-    }
-    var n=Date.now(),o={id:n.toString(36),t:n,text:t};
-    sv('rc:post',o);out=JSON.stringify(o);pick();show();cpIn.value='';
-    hint.textContent='Posted on this device. To show it to everyone: tap Copy, then in your GitHub repo choose Add file → Create new file, name it community.json, paste, and Commit.';
-    hint.hidden=false;cpCopy.hidden=false;cpCopy.textContent='Copy';
-  });
-  cpCopy.addEventListener('click',function(){
-    function ok(){cpCopy.textContent='Copied!';}
-    function fb(){var a=document.createElement('textarea');a.value=out;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok();}catch(e){}a.remove();}
-    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(out).then(ok,fb);else fb();
-  });
+  var tokIn=$('ghTok'),stat=$('ghStat'),off=$('ghOff');
+  function gstat(){var on=!!ld('rc:gh');stat.textContent=on?'GitHub connected ✓ Posts show for everyone.':'Not connected, so posts only show on this device. Make a GitHub fine-grained token for this repo with Contents: Read and write, then paste it here.';off.hidden=!on;}
+  $('ghSave').addEventListener('click',function(){var v=tokIn.value.trim();if(v){sv('rc:gh',v);tokIn.value='';gstat();}});
+  off.addEventListener('click',function(){try{localStorage.removeItem('rc:gh');}catch(e){}gstat();});
+  gstat();merge();renderLatest();renderAdmin();
+  fetch('community.json?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(j){remote=norm(j);}).catch(function(){}).then(refresh);
 })();
+
+// Robby AI: real AI chat with saved chats + memory (everything saved on the user's own device)
+(function(){
+  var AI_URL='https://text.pollinations.ai/openai'; // free no-key AI service; swap for your own proxy later if you want
+  var $=function(i){return document.getElementById(i)};
+  var view=$('view-ai'),box=$('rai-msgs'),form=$('ai-form'),inp=$('ai-in'),list=$('rai-list'),mem=$('rai-mem');
+  var ER;try{ER=new RegExp('\\p{Extended_Pictographic}(?:\\uFE0F|\\u200D\\p{Extended_Pictographic})*','gu');}catch(e){ER=/[\uD83C-\uDBFF][\uDC00-\uDFFF]/g;}
+  function ld(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v;}catch(e){return d;}}
+  function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+  function blank(){return {emojis:{},n:0,len:0,low:0,name:'',notes:'',noteAt:0};}
+  var chats=ld('rai:chats',[]),P=ld('rai:profile',blank()),cur=chats[0]||null,busy=false;
+  function newChat(){cur={id:Date.now().toString(36),title:'New chat',msgs:[],t:Date.now()};}
+  if(!cur)newChat();
+  function save(){
+    if(!cur.msgs.length)return;
+    if(chats.indexOf(cur)<0)chats.unshift(cur);
+    chats.sort(function(a,b){return b.t-a.t;});
+    sv('rai:chats',chats.slice(0,60));
+  }
+  function top(n){return Object.keys(P.emojis).sort(function(a,b){return P.emojis[b]-P.emojis[a];}).slice(0,n);}
+  function learn(t){
+    P.n++;P.len+=t.length;
+    var m=t.match(ER);if(m)m.forEach(function(e){P.emojis[e]=(P.emojis[e]||0)+1;});
+    if(t===t.toLowerCase()&&/[a-z]/.test(t))P.low++;
+    var nm=t.match(/\b(?:my name is|call me|i am called)\s+([A-Za-z][A-Za-z'-]{1,19})/i);
+    if(nm)P.name=nm[1].charAt(0).toUpperCase()+nm[1].slice(1);
+    sv('rai:profile',P);memLine();
+  }
+  function prof(){
+    var s=[],te=top(5).map(function(e){return e+' ('+P.emojis[e]+'x)';}).join(', ');
+    if(P.name)s.push('Name: '+P.name+'.');
+    if(te)s.push('Emojis they use most: '+te+'. Use these naturally now and then, never spam.');
+    if(P.n>=3)s.push('Their messages average '+Math.round(P.len/P.n)+' characters'+(P.low/P.n>.7?' and they usually type in all lowercase, so keep a casual tone':'')+'.');
+    if(P.notes)s.push('Your notes on them: '+P.notes);
+    return s.join(' ');
+  }
+  function system(){
+    var p=prof();
+    return 'You are Robby AI, a friendly and very smart assistant on the website of RobbyGtag, a Gorilla Tag VR and FNAF content creator. Answer anything accurately and helpfully. Be conversational and concise (short replies unless the user wants detail). Match the user\'s vibe and slang. Keep things safe and kid-friendly and politely decline harmful requests. Today is '+new Date().toDateString()+'. '+(p?'What you have learned about this user over time: '+p:'This is a new user, so get to know them naturally.');
+  }
+  function tmo(p,ms){return new Promise(function(res,rej){var k=setTimeout(function(){rej(new Error('timeout'));},ms);p.then(function(v){clearTimeout(k);res(v);},function(e){clearTimeout(k);rej(e);});});}
+  function xhr(url,body){return new Promise(function(res,rej){
+    var x=new XMLHttpRequest();x.open(body?'POST':'GET',url);if(body)x.setRequestHeader('Content-Type','application/json');x.timeout=30000;
+    x.onload=function(){if(x.status>=200&&x.status<300)res(x.responseText);else rej(new Error(String(x.status)));};
+    x.onerror=function(){rej(new Error('network'));};x.ontimeout=function(){rej(new Error('timeout'));};x.send(body||null);});}
+  // plain text only: the request options hold just strings, so nothing un-cloneable ever reaches a wrapped fetch
+  function http(url,body){
+    var p;
+    try{p=fetch(url,body?{method:'POST',headers:{'Content-Type':'application/json'},body:body}:{method:'GET'}).then(function(r){if(!r.ok)throw new Error(String(r.status));return r.text();});}
+    catch(e){p=Promise.reject(e);}
+    return tmo(p,30000).catch(function(e){if(/^\d{3}$/.test(e.message))throw e;return tmo(xhr(url,body),32000);});
+  }
+  function ai(msgs){
+    var body=JSON.stringify({model:'openai',messages:msgs,temperature:.8});
+    return http(AI_URL,body).then(function(txt){
+      var j=JSON.parse(txt),t=j&&j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content;
+      if(!t)throw new Error('empty');return String(t).trim();
+    }).catch(function(e){
+      if(e.message==='429')throw e;
+      var sys=String(msgs[0].content).slice(0,1200),conv=msgs.slice(1).slice(-6).map(function(m){return (m.role==='user'?'User: ':'Robby AI: ')+String(m.content).slice(0,400);}).join('\n');
+      var url='https://text.pollinations.ai/'+encodeURIComponent(conv+'\nRobby AI:')+'?model=openai&system='+encodeURIComponent(sys);
+      return http(url).then(function(t){t=t.trim().replace(/^Robby AI:\s*/,'');if(!t)throw new Error('empty');return t;})
+        .catch(function(e2){throw new Error(e.message+' / '+e2.message);});
+    });
+  }
+  function clean(t){return t.replace(/\*\*(.+?)\*\*/g,'$1').replace(/^#+\s*/gm,'');}
+  function end(){box.scrollTop=box.scrollHeight;}
+  function bub(k,t){var d=document.createElement('div');d.className='b '+k;d.textContent=t;box.appendChild(d);end();return d;}
+  function typing(){var d=document.createElement('div');d.className='b a dots';d.innerHTML='<span></span><span></span><span></span>';box.appendChild(d);end();return d;}
+  function render(){
+    box.textContent='';
+    if(!cur.msgs.length)bub('a',(P.n?'Hey again'+(P.name?', '+P.name:'')+'! What do you want to know?':'Hey! I’m Robby AI. Ask me anything.')+' '+(top(1)[0]||'🦍'));
+    cur.msgs.forEach(function(m){bub(m.r==='user'?'u':'a',m.r==='user'?m.c:clean(m.c));});
+  }
+  function memLine(){mem.textContent=P.n?'Robby AI knows: '+(P.name?P.name+' · ':'')+P.n+' messages'+(top(3).length?' · '+top(3).join(' '):''):'Nothing learned yet. Just chat!';}
+  function notes(){
+    if(P.n-P.noteAt<6)return;P.noteAt=P.n;
+    var recent=cur.msgs.slice(-12).map(function(m){return (m.r==='user'?'User: ':'AI: ')+m.c.slice(0,300);}).join('\n');
+    ai([{role:'system',content:'You keep short private notes about a user so a chat assistant can personalize replies. Output ONLY the updated notes, max 90 words, plain sentences: name, interests, personality, how they talk, humor, preferences, anything worth remembering.'},
+        {role:'user',content:'Current notes: '+(P.notes||'(none)')+'\n\nRecent conversation:\n'+recent}])
+      .then(function(t){P.notes=t.slice(0,700);sv('rai:profile',P);}).catch(function(){P.noteAt-=3;});
+  }
+  function send(text){
+    busy=true;learn(text);
+    cur.msgs.push({r:'user',c:text});if(cur.msgs.length===1)cur.title=text.slice(0,40);cur.t=Date.now();save();
+    if(cur.msgs.length===1)render();else bub('u',text);
+    var d=typing(),payload=[{role:'system',content:system()}].concat(cur.msgs.slice(-16).map(function(m){return {role:m.r,content:m.c};}));
+    ai(payload).then(function(r){
+      d.remove();cur.msgs.push({r:'assistant',c:r});cur.t=Date.now();save();bub('a',clean(r));notes();
+    }).catch(function(e){
+      d.remove();bub('a',/429/.test(e.message)?'Robby AI is getting a lot of messages. Try again in a few seconds.':'⚠️ Robby AI can’t be reached right now ('+e.message+'). Check your connection and try again in a few seconds.');
+    }).then(function(){busy=false;});
+  }
+  form.addEventListener('submit',function(e){
+    e.preventDefault();var t=inp.value.trim();if(!t||busy)return;inp.value='';inp.focus();send(t);
+  });
+  // saved chats drawer (swipe left to open, swipe right to close)
+  function openD(){renderList();memLine();inp.blur();view.classList.add('rai-open');}
+  function closeD(){view.classList.remove('rai-open');}
+  function renderList(){
+    list.textContent='';
+    if(!chats.length){var e=document.createElement('div');e.style.cssText='color:#9aa0c8;font-size:18px';e.textContent='No saved chats yet.';list.appendChild(e);return;}
+    chats.forEach(function(c){
+      var r=document.createElement('div');r.className='ci'+(c===cur?' on':'');
+      var tx=document.createElement('div');tx.textContent=c.title;var s=document.createElement('small');s.textContent=new Date(c.t).toLocaleDateString();tx.appendChild(s);
+      var x=document.createElement('button');x.type='button';x.setAttribute('aria-label','Delete chat');x.textContent='×';
+      x.addEventListener('click',function(ev){ev.stopPropagation();chats.splice(chats.indexOf(c),1);sv('rai:chats',chats);if(c===cur){newChat();render();}renderList();});
+      r.addEventListener('click',function(){cur=c;render();closeD();});
+      r.appendChild(tx);r.appendChild(x);list.appendChild(r);
+    });
+  }
+  var sx=0,sy=0;
+  view.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;sy=e.touches[0].clientY;},{passive:true});
+  view.addEventListener('touchend',function(e){
+    var dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;
+    if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5){if(dx<0)openD();else closeD();}
+  },{passive:true});
+  $('rai-chats').addEventListener('click',openD);
+  $('rai-x').addEventListener('click',closeD);
+  $('rai-ov').addEventListener('click',closeD);
+  $('rai-new').addEventListener('click',function(){newChat();render();closeD();});
+  $('rai-forget').addEventListener('click',function(){if(confirm('Make Robby AI forget everything it learned about you?')){P=blank();sv('rai:profile',P);memLine();}});
+  // layout: chat sits under the nav, and shrinks to the visible area when the keyboard opens
+  var nav=document.querySelector('.nav'),raf=0,wasKb=false;
+  function fit(){
+    raf=0;if(view.hidden)return;
+    var v=window.visualViewport,vh=v?v.height:innerHeight,off=v?v.offsetTop:0,kb=innerHeight-vh>120;
+    if(kb){view.style.top=off+'px';view.style.bottom='auto';view.style.height=vh+'px';view.classList.add('kb');}
+    else{view.style.top=(Math.round(nav.getBoundingClientRect().bottom+window.pageYOffset)+8)+'px';view.style.bottom='0';view.style.height='auto';view.classList.remove('kb');}
+    if(kb!==wasKb){wasKb=kb;end();}
+  }
+  function sched(){if(!raf)raf=requestAnimationFrame(fit);}
+  if(window.visualViewport){visualViewport.addEventListener('resize',sched);visualViewport.addEventListener('scroll',sched);}
+  addEventListener('resize',sched);
+  inp.addEventListener('focus',function(){sched();setTimeout(sched,300);});
+  inp.addEventListener('blur',function(){setTimeout(sched,300);});
+  window.raiEnter=function(){sched();setTimeout(function(){sched();end();},60);};
+  render();memLine();
+  if(!view.hidden)window.raiEnter();
+})();
+
 </script>
 </body>
 </html>
